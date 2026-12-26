@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ifsha's Tuition | Grades 1–5</title>
+  <!-- Nice preview when shared in WhatsApp / community groups -->
+  <meta property="og:title" content="Ifsha's Tuition — Grades 1–5 Registration" />
+  <meta property="og:description" content="In-person tuition in Maafaru for Grades 1–5 (Dhivehi, English, Islam, Mathematics, Social Studies, Science) — MVR 350 per student." />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #ecfdf5;
+      --accent-text: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    html[lang="dv"] body,
+    html[lang="dv"] input,
+    html[lang="dv"] select,
+    html[lang="dv"] textarea,
+    html[lang="dv"] button {
+      font-family: "Noto Sans Thaana", "Faruma", system-ui, sans-serif;
+    }
+
+    /* Language Welcome Screen */
+    .lang-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .lang-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .lang-box h1 {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .lang-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .lang-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lang-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: #fafafa;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn.dv {
+      font-family: "Noto Sans Thaana", "Faruma", system-ui, sans-serif;
+    }
+
+    /* Main Content */
+    .hidden {
+      display: none !important;
+    }
+
+    .top-bar {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .switch-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switch-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 20px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .fee-pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul li {
+      padding: 3px 0;
+    }
+
+    .card ul li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .form-card .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fafafa;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .subject-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .subject-option:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .subject-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .error-msg {
+      display: none;
+      color: #dc2626;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .submit-btn:hover {
+      background: #15803d;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Language Selection Welcome Screen -->
+  <div class="lang-screen" id="langScreen">
+    <div class="lang-box">
+      <h1>Ifsha's Tuition</h1>
+      <p>Choose your preferred language<br />ކުރިއަށްދާން ބޭނުންވާ ބަސް އިޚްތިޔާރުކުރައްވާ</p>
+      <div class="lang-btns">
+        <button class="lang-btn primary" onclick="setLanguage('en')">Continue in English</button>
+        <button class="lang-btn dv" onclick="setLanguage('dv')">ދިވެހި ބަހުން ކުރިއަށްދޭ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Site -->
+  <div id="mainContent" class="hidden">
+    <div class="top-bar">
+      <button class="switch-btn" id="switchLangBtn" onclick="toggleLanguage()">ދިވެހި</button>
+    </div>
+
+    <div class="container">
+      <!-- Hero Section -->
+      <header class="hero">
+        <div class="badge" id="t-badge">● Now Accepting New Students</div>
+        <h1 id="t-title">Ifsha's Tuition</h1>
+        <p id="t-hero-desc">Personal, in-person tutoring for <strong>Grades 1–5</strong> focused on building strong foundations, confidence, and better results.</p>
+        <div class="fee-pill" id="t-fee-pill">MVR 350 per student</div><br />
+        <a href="#signup" class="cta-btn" id="t-cta">Sign Up for a Seat</a>
+      </header>
+
+      <!-- Details Grid -->
+      <section class="grid">
+        <div class="card">
+          <h2 id="t-subjects-title">📚 Subjects (Grades 1–5)</h2>
+          <ul id="t-subjects-list">
+            <li>Dhivehi</li>
+            <li>English</li>
+            <li>Islam</li>
+            <li>Mathematics</li>
+            <li>Social Studies</li>
+            <li>Science</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 id="t-loc-title">📍 Location & Fee</h2>
+          <ul id="t-loc-list">
+            <li>In-person classes (Small groups / 1-on-1)</li>
+            <li>Location: Maafaru</li>
+            <li>Fee: <strong>MVR 350 / student</strong></li>
+            <li>Days: Sun – Thu (Afternoon / Evening)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Sign-Up Form -->
+      <section class="form-card" id="signup">
+        <h2 id="t-form-title">Student Registration</h2>
+        <p class="subtitle" id="t-form-sub">Fill in the details below and it will open WhatsApp with your registration message ready to send to Ifsha.</p>
+
+        <form id="registrationForm">
+          <div class="field">
+            <label for="studentName" id="t-lbl-student">Student's Name *</label>
+            <input type="text" id="studentName" required placeholder="e.g. Mohamed Ali" />
+          </div>
+
+          <div class="field">
+            <label for="grade" id="t-lbl-grade">Grade *</label>
+            <select id="grade" required>
+              <option value="" id="t-opt-select">Select grade...</option>
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+              <option value="Grade 3">Grade 3</option>
+              <option value="Grade 4">Grade 4</option>
+              <option value="Grade 5">Grade 5</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label id="t-lbl-subjects">Subject(s) Needed *</label>
+            <div class="subjects-grid">
+              <label class="subject-option"><input type="checkbox" name="subjects" value="Dhivehi" /> <span class="sub-label" data-en="Dhivehi" data-dv="ދިވެހި">Dhivehi</span></label>
+              <label class="subject-option"><input type="checkbox" name="subjects" value="English" /> <span class="sub-label" data-en="English" data-dv="އިނގިރޭސި">English</span></label>
+              <label class="subject-option"><input type="checkbox" name="subjects" value="Islam" /> <span class="sub-label" data-en="Islam" data-dv="އިސްލާމް">Islam</span></label>
+              <label class="subject-option"><input type="checkbox" name="subjects" value="Mathematics" /> <span class="sub-label" data-en="Mathematics" data-dv="ހިސާބު">Mathematics</span></label>
+              <label class="subject-option"><input type="checkbox" name="subjects" value="Social Studies" /> <span class="sub-label" data-en="Social Studies" data-dv="ސޯޝަލް ސްޓަޑީޒް">Social Studies</span></label>
+              <label class="subject-option"><input type="checkbox" name="subjects" value="Science" /> <span class="sub-label" data-en="Science" data-dv="ސައިންސް">Science</span></label>
+            </div>
+            <p class="error-msg" id="subjectError">Please select at least one subject.</p>
+          </div>
+
+          <div class="field">
+            <label for="classType" id="t-lbl-format">Preferred Format *</label>
+            <select id="classType" required>
+              <option value="Small Group" id="t-opt-group">Small Group Class</option>
+              <option value="One-on-One" id="t-opt-one">One-on-One (Individual)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="parentName" id="t-lbl-parent">Parent / Guardian Name *</label>
+            <input type="text" id="parentName" required placeholder="Your name" />
+          </div>
+
+          <div class="field">
+            <label for="notes" id="t-lbl-notes">Preferred Time or Notes (Optional)</label>
+            <textarea id="notes" placeholder="e.g. Available after 4:00 PM on weekdays"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="t-submit">Send Sign-Up via WhatsApp</button>
+          <p class="note" id="t-note">Fee is <strong>MVR 350 per student</strong>. Timings and payment details will be confirmed on WhatsApp.</p>
+        </form>
+      </section>
+
+      <footer id="t-footer">
+        Questions? Call or WhatsApp Ifsha at <strong>9238721</strong>.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "9609238721";
+    let currentLang = "en";
+
+    const translations = {
+      en: {
+        switchBtn: "ދިވެހި",
+        badge: "● Now Accepting New Students",
+        title: "Ifsha's Tuition",
+        heroDesc: "Personal, in-person tutoring for <strong>Grades 1–5</strong> focused on building strong foundations, confidence, and better results.",
+        feePill: "MVR 350 per student",
+        cta: "Sign Up for a Seat",
+        subjectsTitle: "📚 Subjects (Grades 1–5)",
+        subjectsList: ["Dhivehi", "English", "Islam", "Mathematics", "Social Studies", "Science"],
+        locTitle: "📍 Location & Fee",
+        locList: [
+          "In-person classes (Small groups / 1-on-1)",
+          "Location: Maafaru",
+          "Fee: <strong>MVR 350 / student</strong>",
+          "Days: Sun – Thu (Afternoon / Evening)"
+        ],
+        formTitle: "Student Registration",
+        formSub: "Fill in the details below and it will open WhatsApp with your registration message ready to send to Ifsha.",
+        lblStudent: "Student's Name *",
+        phStudent: "e.g. Mohamed Ali",
+        lblGrade: "Grade *",
+        optSelect: "Select grade...",
+        lblSubjects: "Subject(s) Needed *",
+        subjectError: "Please select at least one subject.",
+        lblFormat: "Preferred Format *",
+        optGroup: "Small Group Class",
+        optOne: "One-on-One (Individual)",
+        lblParent: "Parent / Guardian Name *",
+        phParent: "Your name",
+        lblNotes: "Preferred Time or Notes (Optional)",
+        phNotes: "e.g. Available after 4:00 PM on weekdays",
+        submit: "Send Sign-Up via WhatsApp",
+        note: "Fee is <strong>MVR 350 per student</strong>. Timings and payment details will be confirmed on WhatsApp.",
+        footer: "Questions? Call or WhatsApp Ifsha at <strong>9238721</strong>."
+      },
+      dv: {
+        switchBtn: "English",
+        badge: "● އައު ދަރިވަރުން ބަލައިގަންނަނީ",
+        title: "އިފްޝާގެ ޓިއުޝަން",
+        heroDesc: "<strong>ގްރޭޑް 1–5</strong> ގެ ދަރިވަރުންނަށް ޚާއްޞަ، ފެންވަރު ރަނގަޅު ޓިއުޝަން ކްލާސްތައް.",
+        feePill: "ދަރިވަރަކަށް 350 ރުފިޔާ",
+        cta: "ޖާގަ ބުކްކުރައްވާ",
+        subjectsTitle: "📚 ކިޔަވައިދޭ މާއްދާތައް (ގްރޭޑް 1–5)",
+        subjectsList: ["ދިވެހި", "އިނގިރޭސި", "އިސްލާމް", "ހިސާބު", "ސޯޝަލް ސްޓަޑީޒް", "ސައިންސް"],
+        locTitle: "📍 ތަނާއި ފީ",
+        locList: [
+          "ހާޒިރުވެގެން ކިޔެވުން (ކުދި ގްރޫޕް / ވަކިން)",
+          "ތަން: ނ. މާފަރު",
+          "ފީ: <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong>",
+          "ދުވަސްތައް: އާދީއްތަ – ބުރާސްފަތި (މެންދުރުފަސް / ހަވީރު)"
+        ],
+        formTitle: "ދަރިވަރުން ރަޖިސްޓަރީކުރުން",
+        formSub: "ތިރީގައިވާ މަޢުލޫމާތު ފުރުއްވުމަށްފަހު ފިތާލެއްވުމުން، އިފްޝާއަށް ވަޓްސްއެޕް މެސެޖެއް ފޮނުވޭނެއެވެ.",
+        lblStudent: "ދަރިވަރުގެ ނަން *",
+        phStudent: "މިސާލު: މުޙައްމަދު ޢަލީ",
+        lblGrade: "ގްރޭޑް *",
+        optSelect: "ގްރޭޑް ޚިޔާރުކުރައްވާ...",
+        lblSubjects: "ބޭނުންވާ މާއްދާތައް *",
+        subjectError: "މަދުވެގެން އެއް މާއްދާ ޚިޔާރުކުރައްވާ.",
+        lblFormat: "ބޭނުންވާ ގޮތް *",
+        optGroup: "ކުޑަ ގްރޫޕް ކްލާސް",
+        optOne: "ވަކިން (އެއް ދަރިވަރަކަށް)",
+        lblParent: "ބެލެނިވެރިޔާގެ ނަން *",
+        phParent: "ބެލެނިވެރިޔާގެ ނަން",
+        lblNotes: "ބޭނުންވާ ގަޑި ނުވަތަ އިތުރު ނޯޓް (އިޚްތިޔާރީ)",
+        phNotes: "މިސާލު: ހަވީރު 4:00 ގެ ފަހުން",
+        submit: "ވަޓްސްއެޕް މެދުވެރިކޮށް ފޮނުވާ",
+        note: "ފީއަކީ <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong> އެވެ. ގަޑިތަކާއި ފައިސާ ދެއްކުމުގެ ކަންކަން ވަޓްސްއެޕްއިން ޔަޤީންކޮށްދެވޭނެއެވެ.",
+        footer: "އިތުރު މަޢުލޫމާތު: އިފްޝާ — <strong>9238721</strong> (ކޯލް / ވަޓްސްއެޕް)"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "dv" ? "rtl" : "ltr";
+
+      document.getElementById("switchLangBtn").textContent = t.switchBtn;
+      document.getElementById("t-badge").textContent = t.badge;
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-hero-desc").innerHTML = t.heroDesc;
+      document.getElementById("t-fee-pill").textContent = t.feePill;
+      document.getElementById("t-cta").textContent = t.cta;
+
+      document.getElementById("t-subjects-title").textContent = t.subjectsTitle;
+      document.getElementById("t-subjects-list").innerHTML = t.subjectsList.map(item => `<li>${item}</li>`).join("");
+
+      document.getElementById("t-loc-title").textContent = t.locTitle;
+      document.getElementById("t-loc-list").innerHTML = t.locList.map(item => `<li>${item}</li>`).join("");
+
+      document.getElementById("t-form-title").textContent = t.formTitle;
+      document.getElementById("t-form-sub").textContent = t.formSub;
+
+      document.getElementById("t-lbl-student").textContent = t.lblStudent;
+      document.getElementById("studentName").placeholder = t.phStudent;
+      document.getElementById("t-lbl-grade").textContent = t.lblGrade;
+      document.getElementById("t-opt-select").textContent = t.optSelect;
+      document.getElementById("t-lbl-subjects").textContent = t.lblSubjects;
+      document.getElementById("subjectError").textContent = t.subjectError;
+
+      document.querySelectorAll(".sub-label").forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+
+      document.getElementById("t-lbl-format").textContent = t.lblFormat;
+      document.getElementById("t-opt-group").textContent = t.optGroup;
+      document.getElementById("t-opt-one").textContent = t.optOne;
+
+      document.getElementById("t-lbl-parent").textContent = t.lblParent;
+      document.getElementById("parentName").placeholder = t.phParent;
+      document.getElementById("t-lbl-notes").textContent = t.lblNotes;
+      document.getElementById("notes").placeholder = t.phNotes;
+
+      document.getElementById("t-submit").textContent = t.submit;
+      document.getElementById("t-note").innerHTML = t.note;
+      document.getElementById("t-footer").innerHTML = t.footer;
+
+      document.getElementById("langScreen").classList.add("hidden");
+      document.getElementById("mainContent").classList.remove("hidden");
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === "en" ? "dv" : "en");
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const checkedInputs = Array.from(document.querySelectorAll('input[name="subjects"]:checked'));
+      const subjectError = document.getElementById("subjectError");
+      if (checkedInputs.length === 0) {
+        subjectError.style.display = "block";
+        return;
+      }
+      subjectError.style.display = "none";
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const grade = document.getElementById("grade").value;
+      const classType = document.getElementById("classType").value;
+      const parentName = document.getElementById("parentName").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      let message = "";
+      if (currentLang === "dv") {
+        const subjectsDv = checkedInputs.map(cb => cb.parentElement.querySelector(".sub-label").getAttribute("data-dv")).join("، ");
+        const formatDv = classType === "Small Group" ? "ކުޑަ ގްރޫޕް ކްލާސް" : "ވަކިން (އެއް ދަރިވަރަކަށް)";
+        message =
+          `އައްސަލާމް ޢަލައިކުމް އިފްޝާ! ޓިއުޝަނަށް ރަޖިސްޓަރީކުރަން ބޭނުން (350 ރުފިޔާ / ދަރިވަރަކަށް).\n\n` +
+          `• ދަރިވަރު: ${studentName}\n` +
+          `• ގްރޭޑް: ${grade}\n` +
+          `• މާއްދާތައް: ${subjectsDv}\n` +
+          `• ގޮތް: ${formatDv}\n` +
+          `• ބެލެނިވެރިޔާ: ${parentName}\n` +
+          `• ނޯޓް: ${notes || "ނެތް"}`;
+      } else {
+        const subjectsEn = checkedInputs.map(cb => cb.value).join(", ");
+        message =
+          `Hello Ifsha! I'd like to sign up for tuition (MVR 350/student).\n\n` +
+          `• Student: ${studentName}\n` +
+          `• Grade: ${grade}\n` +
+          `• Subject(s): ${subjectsEn}\n` +
+          `• Format: ${classType}\n` +
+          `• Parent/Guardian: ${parentName}\n` +
+          `• Notes: ${notes || "None"}`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
