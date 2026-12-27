@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ifsha's Tuition | Grades 1–5</title>
-  <!-- Nice preview when shared in WhatsApp / community groups -->
   <meta property="og:title" content="Ifsha's Tuition — Grades 1–5 Registration" />
   <meta property="og:description" content="In-person tuition in Maafaru for Grades 1–5 (Dhivehi, English, Islam, Mathematics, Social Studies, Science) — MVR 350 per student." />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -43,7 +42,6 @@
       font-family: "Noto Sans Thaana", "Faruma", system-ui, sans-serif;
     }
 
-    /* Language Welcome Screen */
     .lang-screen {
       position: fixed;
       inset: 0;
@@ -53,6 +51,10 @@
       justify-content: center;
       padding: 20px;
       z-index: 1000;
+    }
+
+    .lang-screen.is-dismissed {
+      display: none;
     }
 
     .lang-box {
@@ -111,9 +113,12 @@
       font-family: "Noto Sans Thaana", "Faruma", system-ui, sans-serif;
     }
 
-    /* Main Content */
-    .hidden {
-      display: none !important;
+    #mainContent {
+      display: none;
+    }
+
+    #mainContent.is-visible {
+      display: block;
     }
 
     .top-bar {
@@ -372,117 +377,42 @@
     .legal-links {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
       margin-top: 10px;
       flex-wrap: wrap;
     }
 
-    .legal-links button {
-      background: none;
-      border: none;
+    .legal-links a {
       color: var(--primary);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      cursor: pointer;
       text-decoration: underline;
     }
 
-    .legal-links button:hover {
+    .legal-links a:hover {
       color: var(--primary-dark);
-    }
-
-    /* Policy Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2000;
-    }
-
-    .modal-box {
-      background: var(--card);
-      border-radius: 20px;
-      max-width: 540px;
-      width: 100%;
-      max-height: 82vh;
-      overflow-y: auto;
-      padding: 24px 22px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .modal-header h3 {
-      font-size: 1.2rem;
-    }
-
-    .modal-close {
-      background: #f3f4f6;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .modal-close:hover {
-      background: #e5e7eb;
-    }
-
-    .modal-body h4 {
-      font-size: 0.96rem;
-      margin: 12px 0 4px;
-      color: var(--text);
-    }
-
-    .modal-body p, .modal-body li {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .modal-body ul {
-      padding-inline-start: 18px;
-      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Language Selection Welcome Screen -->
   <div class="lang-screen" id="langScreen">
     <div class="lang-box">
       <h1>Ifsha's Tuition</h1>
       <p>Choose your preferred language<br />ކުރިއަށްދާން ބޭނުންވާ ބަސް އިޚްތިޔާރުކުރައްވާ</p>
       <div class="lang-btns">
-        <button class="lang-btn primary" onclick="setLanguage('en')">Continue in English</button>
-        <button class="lang-btn dv" onclick="setLanguage('dv')">ދިވެހި ބަހުން ކުރިއަށްދޭ</button>
+        <button type="button" class="lang-btn primary" id="btnLangEn">Continue in English</button>
+        <button type="button" class="lang-btn dv" id="btnLangDv">ދިވެހި ބަހުން ކުރިއަށްދޭ</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Site -->
-  <div id="mainContent" class="hidden">
+  <div id="mainContent">
     <div class="top-bar">
-      <button class="switch-btn" id="switchLangBtn" onclick="toggleLanguage()">ދިވެހި</button>
+      <button type="button" class="switch-btn" id="switchLangBtn">ދިވެހި</button>
     </div>
 
     <div class="container">
-      <!-- Hero Section -->
       <header class="hero">
         <div class="badge" id="t-badge">● Now Accepting New Students</div>
         <h1 id="t-title">Ifsha's Tuition</h1>
@@ -491,7 +421,6 @@
         <a href="#signup" class="cta-btn" id="t-cta">Sign Up for a Seat</a>
       </header>
 
-      <!-- Details Grid -->
       <section class="grid">
         <div class="card">
           <h2 id="t-subjects-title">📚 Subjects (Grades 1–5)</h2>
@@ -516,7 +445,6 @@
         </div>
       </section>
 
-      <!-- Sign-Up Form -->
       <section class="form-card" id="signup">
         <h2 id="t-form-title">Student Registration</h2>
         <p class="subtitle" id="t-form-sub">Fill in the details below and it will open WhatsApp with your registration message ready to send to Ifsha.</p>
@@ -578,144 +506,155 @@
       <footer>
         <div id="t-footer">Questions? Call or WhatsApp Ifsha at <strong>9238721</strong>.</div>
         <div class="legal-links">
-          <button type="button" id="t-link-privacy" onclick="openModal('privacy')">Privacy Policy</button>
-          <button type="button" id="t-link-terms" onclick="openModal('terms')">Terms & Conditions</button>
+          <a href="privacy.html" id="t-link-privacy">Privacy Policy</a>
+          <a href="terms.html" id="t-link-terms">Terms &amp; Conditions</a>
         </div>
       </footer>
     </div>
   </div>
 
-  <!-- Legal Modal -->
-  <div class="modal-overlay hidden" id="legalModal" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <h3 id="modalTitle">Privacy Policy</h3>
-        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
   <script>
-    const WHATSAPP_NUMBER = "9609238721";
-    let currentLang = "en";
+    (function () {
+      const WHATSAPP_NUMBER = "9609238721";
+      let currentLang = "en";
 
-    const translations = {
-      en: {
-        switchBtn: "ދިވެހި",
-        badge: "● Now Accepting New Students",
-        title: "Ifsha's Tuition",
-        heroDesc: "Personal, in-person tutoring for <strong>Grades 1–5</strong> focused on building strong foundations, confidence, and better results.",
-        feePill: "MVR 350 per student",
-        cta: "Sign Up for a Seat",
-        subjectsTitle: "📚 Subjects (Grades 1–5)",
-        subjectsList: ["Dhivehi", "English", "Islam", "Mathematics", "Social Studies", "Science"],
-        locTitle: "📍 Location & Fee",
-        locList: [
-          "In-person classes (Small groups / 1-on-1)",
-          "Location: Maafaru",
-          "Fee: <strong>MVR 350 / student</strong>",
-          "Days: Sun – Thu (Afternoon / Evening)"
-        ],
-        formTitle: "Student Registration",
-        formSub: "Fill in the details below and it will open WhatsApp with your registration message ready to send to Ifsha.",
-        lblStudent: "Student's Name *",
-        phStudent: "e.g. Mohamed Ali",
-        lblGrade: "Grade *",
-        optSelect: "Select grade...",
-        lblSubjects: "Subject(s) Needed *",
-        subjectError: "Please select at least one subject.",
-        lblFormat: "Preferred Format *",
-        optGroup: "Small Group Class",
-        optOne: "One-on-One (Individual)",
-        lblParent: "Parent / Guardian Name *",
-        phParent: "Your name",
-        lblNotes: "Preferred Time or Notes (Optional)",
-        phNotes: "e.g. Available after 4:00 PM on weekdays",
-        submit: "Send Sign-Up via WhatsApp",
-        note: "Fee is <strong>MVR 350 per student</strong>. Timings and payment details will be confirmed on WhatsApp.",
-        footer: "Questions? Call or WhatsApp Ifsha at <strong>9238721</strong>.",
-        linkPrivacy: "Privacy Policy",
-        linkTerms: "Terms & Conditions",
-        privacyTitle: "Privacy Policy",
-        privacyBody: `
-          <p><strong>Last updated:</strong> December 2026</p>
-          <h4>1. No Data Stored on This Website</h4>
-          <p>This website is a simple registration page for <strong>Ifsha's Tuition</strong> in Maafaru. We do <strong>not</strong> use databases, cookies, or tracking analytics, and none of your form details are saved on this website.</p>
-          <h4>2. How Your Information Is Used</h4>
-          <p>When you submit the form, your browser simply prepares a WhatsApp message to Ifsha (<strong>9238721</strong>). The information you share (student name, grade, subjects, parent name, and optional notes) is used solely to arrange class timings and communicate about tuition.</p>
-          <h4>3. No Third-Party Sharing</h4>
-          <p>Student and parent details are kept strictly private and are never sold or shared with third parties.</p>
-          <h4>4. Contact</h4>
-          <p>If you have any questions about your information, please contact Ifsha directly on WhatsApp at <strong>9238721</strong>.</p>
-        `,
-        termsTitle: "Terms & Conditions",
-        termsBody: `
-          <p><strong>Last updated:</strong> December 2026</p>
-          <h4>1. Registration & Confirmation</h4>
-          <p>Submitting the form sends a registration inquiry via WhatsApp. A student's seat is only confirmed once timings and arrangements are agreed upon directly with Ifsha.</p>
-          <h4>2. Tuition Fees</h4>
-          <p>The fee is <strong>MVR 350 per student</strong>. Payment schedule and method (cash or bank transfer) will be confirmed on WhatsApp.</p>
-          <h4>3. Attendance & Cancellations</h4>
-          <p>Please inform Ifsha in advance via WhatsApp if a student cannot attend a scheduled class. Rescheduling or make-up classes are subject to availability.</p>
-          <h4>4. Student Conduct & Safety</h4>
-          <p>Classes are held in person in Maafaru. Students are expected to arrive on time, bring their books and stationery, and be respectful during lessons. Parents/guardians are responsible for timely drop-off and pick-up.</p>
-          <h4>5. Updates</h4>
-          <p>Ifsha's Tuition reserves the right to update class schedules or these terms as needed, with advance notice to parents via WhatsApp.</p>
-        `
-      },
-      dv: {
-        switchBtn: "English",
-        badge: "● އައު ދަރިވަރުން ބަލައިގަންނަނީ",
-        title: "އިފްޝާގެ ޓިއުޝަން",
-        heroDesc: "<strong>ގްރޭޑް 1–5</strong> ގެ ދަރިވަރުންނަށް ޚާއްޞަ، ފެންވަރު ރަނގަޅު ޓިއުޝަން ކްލާސްތައް.",
-        feePill: "ދަރިވަރަކަށް 350 ރުފިޔާ",
-        cta: "ޖާގަ ބުކްކުރައްވާ",
-        subjectsTitle: "📚 ކިޔަވައިދޭ މާއްދާތައް (ގްރޭޑް 1–5)",
-        subjectsList: ["ދިވެހި", "އިނގިރޭސި", "އިސްލާމް", "ހިސާބު", "ސޯޝަލް ސްޓަޑީޒް", "ސައިންސް"],
-        locTitle: "📍 ތަނާއި ފީ",
-        locList: [
-          "ހާޒިރުވެގެން ކިޔެވުން (ކުދި ގްރޫޕް / ވަކިން)",
-          "ތަން: ނ. މާފަރު",
-          "ފީ: <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong>",
-          "ދުވަސްތައް: އާދީއްތަ – ބުރާސްފަތި (މެންދުރުފަސް / ހަވީރު)"
-        ],
-        formTitle: "ދަރިވަރުން ރަޖިސްޓަރީކުރުން",
-        formSub: "ތިރީގައިވާ މަޢުލޫމާތު ފުރުއްވުމަށްފަހު ފިތާލެއްވުމުން، އިފްޝާއަށް ވަޓްސްއެޕް މެސެޖެއް ފޮނުވޭނެއެވެ.",
-        lblStudent: "ދަރިވަރުގެ ނަން *",
-        phStudent: "މިސާލު: މުޙައްމަދު ޢަލީ",
-        lblGrade: "ގްރޭޑް *",
-        optSelect: "ގްރޭޑް ޚިޔާރުކުރައްވާ...",
-        lblSubjects: "ބޭނުންވާ މާއްދާތައް *",
-        subjectError: "މަދުވެގެން އެއް މާއްދާ ޚިޔާރުކުރައްވާ.",
-        lblFormat: "ބޭނުންވާ ގޮތް *",
-        optGroup: "ކުޑަ ގްރޫޕް ކްލާސް",
-        optOne: "ވަކިން (އެއް ދަރިވަރަކަށް)",
-        lblParent: "ބެލެނިވެރިޔާގެ ނަން *",
-        phParent: "ބެލެނިވެރިޔާގެ ނަން",
-        lblNotes: "ބޭނުންވާ ގަޑި ނުވަތަ އިތުރު ނޯޓް (އިޚްތިޔާރީ)",
-        phNotes: "މިސާލު: ހަވީރު 4:00 ގެ ފަހުން",
-        submit: "ވަޓްސްއެޕް މެދުވެރިކޮށް ފޮނުވާ",
-        note: "ފީއަކީ <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong> އެވެ. ގަޑިތަކާއި ފައިސާ ދެއްކުމުގެ ކަންކަން ވަޓްސްއެޕްއިން ޔަޤީންކޮށްދެވޭނެއެވެ.",
-        footer: "އިތުރު މަޢުލޫމާތު: އިފްޝާ — <strong>9238721</strong> (ކޯލް / ވަޓްސްއެޕް)",
-        linkPrivacy: "ޕްރައިވަސީ ޕޮލިސީ",
-        linkTerms: "ޓާމްސް އެންޑް ކޮންޑިޝަންސް",
-        privacyTitle: "ޕްރައިވަސީ ޕޮލިސީ",
-        privacyBody: `
-          <p><strong>އެންމެ ފަހުން އަޕްޑޭޓްކުރީ:</strong> ޑިސެމްބަރު 2026</p>
-          <h4>1. މި ވެބްސައިޓުގައި އެއްވެސް މަޢުލޫމާތެއް ރައްކާނުކުރޭ</h4>
-          <p>މިއީ ނ. މާފަރުގައި ހިންގާ <strong>އިފްޝާގެ ޓިއުޝަން</strong> އަށް ރަޖިސްޓަރީވުމަށް ތައްޔާރުކޮށްފައިވާ ސާދާ ޕޭޖެކެވެ. މި ވެބްސައިޓުގައި ޑޭޓާބޭސްއެއް، ކުކީޒްއެއް، ނުވަތަ ޓްރެކިންގ އެއް ބޭނުމެއް ނުކުރެއެވެ.</p>
-          <h4>2. މަޢުލޫމާތު ބޭނުންކުރެވޭ ގޮތް</h4>
-          <p>ފޯމު ފޮނުވުމުން، ތިބާގެ ފޯނުން އިފްޝާއަށް (<strong>9238721</strong>) ވަޓްސްއެޕް މެސެޖެއް ތައްޔާރުކޮށްދެއެވެ. ފޮނުވާ މަޢުލޫމާތު ބޭނުންކުރާނީ ހަމައެކանի ކްލާހުގެ ގަޑިތައް ހަމަޖެއްސުމަށާއި ޓިއުޝަނާ ގުޅޭ މުޢާމަލާތްތަކަށެވެ.</p>
-          <h4>3. އެހެން ފަރާތަކާ ޙިއްޞާނުކުރުން</h4>
-          <p>ދަރިވަރުންނާއި ބެލެނިވެރިންގެ މަޢުލޫމާތު ސިއްރުކޮށް ބެލެހެއްޓޭނެއެވެ. އަދި އެހެން އެއްވެސް ފަރާތަކާ ޙިއްޞާއެއް ނުކުރެވޭނެއެވެ.</p>
-          <h4>4. ގުޅުން</h4>
-          <p>މަޢުލޫމާތާ ގުޅޭ އެއްވެސް ސުވާލެއް އޮތްނަމަ، <strong>9238721</strong> އަށް ވަޓްސްއެޕްކޮށްލައްވާށެވެ.</p>
-        `,
-        termsTitle: "ޓާމްސް އެންޑް ކޮންޑިޝަންސް",
-        termsBody: `
-          <p><strong>އެންމެ ފަހުން އަޕްޑޭޓްކުރީ:</strong> ޑިސެމްބަރު 2026</p>
-          <h4>1. ރަޖިސްޓަރީވުމާއި ޖާގަ ޔަޤީންކުރުން</h4>
-          <p>ފޯމު ފޮނުވުމަކީ ވަޓްސްއެޕް މެދުވެރިކޮށް ޖާގައަށް އެދުމެވެ. ދަރިވަރުގެ ޖާގަ ޔަޤީންވާނީ އިފްޝާއާއެކު ގަޑިތަކާއި ކަންކަން ޔަޤީންކުރުމުންނެވެ.</p>
-          <h4>2. ޓިއުޝަން ފީ</h4>
-          <p>ޓިއުޝަން ފީއަކީ <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong> އެވެ. ފައިސާ ދައްކާނެ ގޮތް (ނަގުދު ފައިސާ ނުވަތަ ޓްރާންސްފާ) ވަޓްސްއެޕްއިން ޔަޤީންކޮށްދ
+      const translations = {
+        en: {
+          switchBtn: "ދިވެހި",
+          badge: "● Now Accepting New Students",
+          title: "Ifsha's Tuition",
+          heroDesc: "Personal, in-person tutoring for <strong>Grades 1–5</strong> focused on building strong foundations, confidence, and better results.",
+          feePill: "MVR 350 per student",
+          cta: "Sign Up for a Seat",
+          subjectsTitle: "📚 Subjects (Grades 1–5)",
+          subjectsList: ["Dhivehi", "English", "Islam", "Mathematics", "Social Studies", "Science"],
+          locTitle: "📍 Location & Fee",
+          locList: [
+            "In-person classes (Small groups / 1-on-1)",
+            "Location: Maafaru",
+            "Fee: <strong>MVR 350 / student</strong>",
+            "Days: Sun – Thu (Afternoon / Evening)"
+          ],
+          formTitle: "Student Registration",
+          formSub: "Fill in the details below and it will open WhatsApp with your registration message ready to send to Ifsha.",
+          lblStudent: "Student's Name *",
+          phStudent: "e.g. Mohamed Ali",
+          lblGrade: "Grade *",
+          optSelect: "Select grade...",
+          lblSubjects: "Subject(s) Needed *",
+          subjectError: "Please select at least one subject.",
+          lblFormat: "Preferred Format *",
+          optGroup: "Small Group Class",
+          optOne: "One-on-One (Individual)",
+          lblParent: "Parent / Guardian Name *",
+          phParent: "Your name",
+          lblNotes: "Preferred Time or Notes (Optional)",
+          phNotes: "e.g. Available after 4:00 PM on weekdays",
+          submit: "Send Sign-Up via WhatsApp",
+          note: "Fee is <strong>MVR 350 per student</strong>. Timings and payment details will be confirmed on WhatsApp.",
+          footer: "Questions? Call or WhatsApp Ifsha at <strong>9238721</strong>.",
+          linkPrivacy: "Privacy Policy",
+          linkTerms: "Terms & Conditions"
+        },
+        dv: {
+          switchBtn: "English",
+          badge: "● އައު ދަރިވަރުން ބަލައިގަންނަނީ",
+          title: "އިފްޝާގެ ޓިއުޝަން",
+          heroDesc: "<strong>ގްރޭޑް 1–5</strong> ގެ ދަރިވަރުންނަށް ޚާއްޞަ، ފެންވަރު ރަނގަޅު ޓިއުޝަން ކްލާސްތައް.",
+          feePill: "ދަރިވަރަކަށް 350 ރުފިޔާ",
+          cta: "ޖާގަ ބުކްކުރައްވާ",
+          subjectsTitle: "📚 ކިޔަވައިދޭ މާއްދާތައް (ގްރޭޑް 1–5)",
+          subjectsList: ["ދިވެހި", "އިނގިރޭސި", "އިސްލާމް", "ހިސާބު", "ސޯޝަލް ސްޓަޑީޒް", "ސައިންސް"],
+          locTitle: "📍 ތަނާއި ފީ",
+          locList: [
+            "ހާޒިރުވެގެން ކިޔެވުން (ކުދި ގްރޫޕް / ވަކިން)",
+            "ތަން: ނ. މާފަރު",
+            "ފީ: <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong>",
+            "ދުވަސްތައް: އާދީއްތަ – ބުރާސްފަތި (މެންދުރުފަސް / ހަވީރު)"
+          ],
+          formTitle: "ދަރިވަރުން ރަޖިސްޓަރީކުރުން",
+          formSub: "ތިރީގައިވާ މަޢުލޫމާތު ފުރުއްވުމަށްފަހު ފިތާލެއްވުމުން، އިފްޝާއަށް ވަޓްސްއެޕް މެސެޖެއް ފޮނުވޭނެއެވެ.",
+          lblStudent: "ދަރިވަރުގެ ނަން *",
+          phStudent: "މިސާލު: މުޙައްމަދު ޢަލީ",
+          lblGrade: "ގްރޭޑް *",
+          optSelect: "ގްރޭޑް ޚިޔާރުކުރައްވާ...",
+          lblSubjects: "ބޭނުންވާ މާއްދާތައް *",
+          subjectError: "މަދުވެގެން އެއް މާއްދާ ޚިޔާރުކުރައްވާ.",
+          lblFormat: "ބޭނުންވާ ގޮތް *",
+          optGroup: "ކުޑަ ގްރޫޕް ކްލާސް",
+          optOne: "ވަކިން (އެއް ދަރިވަރަކަށް)",
+          lblParent: "ބެލެނިވެރިޔާގެ ނަން *",
+          phParent: "ބެލެނިވެރިޔާގެ ނަން",
+          lblNotes: "ބޭނުންވާ ގަޑި ނުވަތަ އިތުރު ނޯޓް (އިޚްތިޔާރީ)",
+          phNotes: "މިސާލު: ހަވީރު 4:00 ގެ ފަހުން",
+          submit: "ވަޓްސްއެޕް މެދުވެރިކޮށް ފޮނުވާ",
+          note: "ފީއަކީ <strong>ދަރިވަރަކަށް 350 ރުފިޔާ</strong> އެވެ. ގަޑިތަކާއި ފައިސާ ދެއްކުމުގެ ކަންކަން ވަޓްސްއެޕްއިން ޔަޤީންކޮށްދެވޭނެއެވެ.",
+          footer: "އިތުރު މަޢުލޫމާތު: އިފްޝާ — <strong>9238721</strong> (ކޯލް / ވަޓްސްއެޕް)",
+          linkPrivacy: "ޕްރައިވަސީ ޕޮލިސީ",
+          linkTerms: "ޓާމްސް އެންޑް ކޮންޑިޝަންސް"
+        }
+      };
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "dv" ? "rtl" : "ltr";
+
+        document.getElementById("switchLangBtn").textContent = t.switchBtn;
+        document.getElementById("t-badge").textContent = t.badge;
+        document.getElementById("t-title").textContent = t.title;
+        document.getElementById("t-hero-desc").innerHTML = t.heroDesc;
+        document.getElementById("t-fee-pill").textContent = t.feePill;
+        document.getElementById("t-cta").textContent = t.cta;
+
+        document.getElementById("t-subjects-title").textContent = t.subjectsTitle;
+        document.getElementById("t-subjects-list").innerHTML = t.subjectsList.map(function (item) {
+          return "<li>" + item + "</li>";
+        }).join("");
+
+        document.getElementById("t-loc-title").textContent = t.locTitle;
+        document.getElementById("t-loc-list").innerHTML = t.locList.map(function (item) {
+          return "<li>" + item + "</li>";
+        }).join("");
+
+        document.getElementById("t-form-title").textContent = t.formTitle;
+        document.getElementById("t-form-sub").textContent = t.formSub;
+
+        document.getElementById("t-lbl-student").textContent = t.lblStudent;
+        document.getElementById("studentName").placeholder = t.phStudent;
+        document.getElementById("t-lbl-grade").textContent = t.lblGrade;
+        document.getElementById("t-opt-select").textContent = t.optSelect;
+        document.getElementById("t-lbl-subjects").textContent = t.lblSubjects;
+        document.getElementById("subjectError").textContent = t.subjectError;
+
+        document.querySelectorAll(".sub-label").forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + lang);
+        });
+
+        document.getElementById("t-lbl-format").textContent = t.lblFormat;
+        document.getElementById("t-opt-group").textContent = t.optGroup;
+        document.getElementById("t-opt-one").textContent = t.optOne;
+
+        document.getElementById("t-lbl-parent").textContent = t.lblParent;
+        document.getElementById("parentName").placeholder = t.phParent;
+        document.getElementById("t-lbl-notes").textContent = t.lblNotes;
+        document.getElementById("notes").placeholder = t.phNotes;
+
+        document.getElementById("t-submit").textContent = t.submit;
+        document.getElementById("t-note").innerHTML = t.note;
+        document.getElementById("t-footer").innerHTML = t.footer;
+        document.getElementById("t-link-privacy").textContent = t.linkPrivacy;
+        document.getElementById("t-link-privacy").href = "privacy.html?lang=" + lang;
+        document.getElementById("t-link-terms").textContent = t.linkTerms;
+        document.getElementById("t-link-terms").href = "terms.html?lang=" + lang;
+
+        document.getElementById("langScreen").classList.add("is-dismissed");
+        document.getElementById("mainContent").classList.add("is-visible");
+      }
+
+      document.getElementById("btnLangEn").addEventListener("click", function () {
+        setLanguage("en");
+      });
+      document.getElementById("btnLangDv").addEventListener
